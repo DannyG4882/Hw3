@@ -1,0 +1,78 @@
+# Cache Simulator
+
+## What this is
+
+This program simulates a cache. It reads memory addresses from a file and tells you if each one is a **HIT** or **MISS** based on the cache setup.
+
+The cache uses:
+
+* valid bits
+* tags
+* FIFO replacement (first in, first out)
+
+Assumptions:
+
+* cache starts empty
+* each block is 1 word
+* input is already word addresses
+
+---
+
+## How to compile
+
+```bash
+g++ -o cache_sim cache_sim.cpp
+```
+
+---
+
+## How to run
+
+```bash
+./cache_sim <num_entries> <associativity> <input_file>
+```
+
+Example:
+
+```bash
+./cache_sim 4 2 input0
+```
+
+---
+
+## Output
+
+It creates a file called:
+
+```
+cache_sim_output
+```
+
+Format:
+
+```
+address : HIT
+address : MISS
+```
+
+Example:
+
+```
+1 : MISS
+3 : MISS
+5 : MISS
+1 : MISS
+3 : MISS
+1 : HIT
+```
+
+---
+
+## How it works (quick)
+
+* finds set using modulo
+* finds tag using division
+* checks the set for a match
+* if not found → replaces oldest entry (FIFO)
+
+---
